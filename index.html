@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Maisonnette | Traiteur Événementiel Authentique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-sand: #FDFBF7;
+            --color-terracotta: #D27D56;
+            --color-olive: #606C38;
+            --color-sun: #E9C46A;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-sand);
+            color: #2D2D2D;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Lora', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: var(--color-terracotta);
+            transition: width .3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- Chosen Palette: Méditerranée Chaude (Sable, Terracotta, Olive, Or) -->
+<!-- Application Structure Plan: 
+    1. Navigation fixe pour l'accessibilité.
+    2. Hero section immersive pour l'impact visuel immédiat.
+    3. Section "À Propos" pour établir la confiance et l'authenticité.
+    4. "Spécialités" interactives sous forme de cartes pour explorer l'offre.
+    5. Dashboard d'expertise (Visualisation de données) pour prouver l'expérience professionnelle de manière moderne.
+    6. Galerie visuelle pour la preuve sociale.
+    7. Formulaire de devis dynamique pour capturer les leads.
+    Cette structure privilégie le tunnel de conversion : Inspiration -> Confiance -> Preuve -> Action.
+-->
+<!-- Visualization & Content Choices: 
+    - Données d'expertise -> Graphique circulaire (Chart.js) -> Visualiser la répartition des types d'événements -> Justification : Montre la polyvalence du traiteur (Mariages vs Entreprises) -> Library: Chart.js.
+    - Spécialités -> Grid de cartes interactives -> Découverte visuelle des plats -> Library: Tailwind.
+    - Navigation -> Smooth Scroll -> Fluidité de l'expérience utilisateur -> Method: Vanilla JS.
+    - Formulaire -> Validation JS en temps réel -> Amélioration du taux de complétion.
+    - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+-->
+
+    <header class="fixed w-full z-50 bg-[#FDFBF7]/90 backdrop-blur-md shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-[#D27D56] serif tracking-tighter italic">La Maisonnette</div>
+            <div class="hidden md:flex space-x-8 items-center font-semibold text-sm uppercase tracking-widest text-[#606C38]">
+                <a href="#accueil" class="nav-link">Accueil</a>
+                <a href="#propos" class="nav-link">À propos</a>
+                <a href="#specialites" class="nav-link">Spécialités</a>
+                <a href="#devis" class="px-5 py-2 bg-[#D27D56] text-white rounded-full hover:bg-[#b06543] transition-colors">Devis</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <button class="md:hidden text-[#606C38]" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                &#9776;
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#FDFBF7] p-6 space-y-4 shadow-lg border-t border-gray-100 text-center">
+            <a href="#accueil" class="block text-[#606C38]" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">Accueil</a>
+            <a href="#propos" class="block text-[#606C38]" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">À propos</a>
+            <a href="#specialites" class="block text-[#606C38]" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">Spécialités</a>
+            <a href="#devis" class="block text-[#D27D56] font-bold" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">Devis</a>
+        </div>
+    </header>
+
+    <section id="accueil" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80" alt="Cuisine méditerranéenne" class="absolute inset-0 w-full h-full object-cover">
+        <div class="relative z-20 text-center text-white px-6 fade-in">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 italic">L'Art de Recevoir</h1>
+            <p class="text-xl md:text-2xl max-w-2xl mx-auto mb-10 font-light italic">Des saveurs méditerranéennes et chaleureuses pour sublimer vos événements à Nantes.</p>
+            <a href="#devis" class="bg-[#D27D56] text-white px-10 py-4 rounded-full text-lg font-semibold hover:bg-[#E9C46A] hover:text-[#2D2D2D] transition-all transform hover:scale-105 inline-block">Demander mon Devis</a>
+        </div>
+    </section>
+
+    <section id="propos" class="py-24 bg-[#FDFBF7]">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Notre Passion" class="rounded-2xl shadow-2xl">
+                </div>
+                <div class="md:w-1/2 space-y-6">
+                    <h2 class="text-4xl font-bold text-[#606C38]">Une Histoire de Convivialité</h2>
+                    <p class="text-lg leading-relaxed text-gray-600">Né de l'amour des produits frais et des tablées ensoleillées, <strong>La Maisonnette</strong> réinvente l'expérience traiteur. À Nantes et ses alentours, nous apportons l'authenticité du fait-maison jusque dans vos assiettes.</p>
+                    <p class="text-lg leading-relaxed text-gray-600 italic">"Parce que chaque événement mérite une âme, nous cuisinons avec le cœur."</p>
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="border-l-4 border-[#D27D56] pl-4">
+                            <span class="block text-2xl font-bold text-[#D27D56]">100%</span>
+                            <span class="text-sm text-gray-500 uppercase">Produits Frais</span>
+                        </div>
+                        <div class="border-l-4 border-[#D27D56] pl-4">
+                            <span class="block text-2xl font-bold text-[#D27D56]">Sur-mesure</span>
+                            <span class="text-sm text-gray-500 uppercase">Adapté à vos envies</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="specialites" class="py-24 bg-[#F9F6F1]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-[#606C38] mb-4">Nos Spécialités</h2>
+                <p class="text-gray-600">Le goût du soleil dans chaque bouchée.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+                    <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=600&q=80" alt="Buffet" class="h-64 w-full object-cover">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-[#D27D56]">Buffets Méditerranéens</h3>
+                        <p class="text-gray-600 mb-6">Un voyage de saveurs : mezzés, salades croquantes et grillades marinées.</p>
+                        <ul class="text-sm space-y-2 text-[#606C38] font-semibold">
+                            <li>&#8226; Houmous & Labneh maison</li>
+                            <li>&#8226; Brochettes au citron vert</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80" alt="Cocktail" class="h-64 w-full object-cover">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-[#D27D56]">Pièces Cocktail</h3>
+                        <p class="text-gray-600 mb-6">Des bouchées élégantes pour vos inaugurations et lancements.</p>
+                        <ul class="text-sm space-y-2 text-[#606C38] font-semibold">
+                            <li>&#8226; Mini-pitas gourmet</li>
+                            <li>&#8226; Cuillères de tartare de daurade</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Familial" class="h-64 w-full object-cover">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-[#D27D56]">Plats Familiaux</h3>
+                        <p class="text-gray-600 mb-6">L'esprit de partage avec de grands plats conviviaux au centre de la table.</p>
+                        <ul class="text-sm space-y-2 text-[#606C38] font-semibold">
+                            <li>&#8226; Tajines parfumés</li>
+                            <li>&#8226; Couscous royal d'exception</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise" class="py-24 bg-[#FDFBF7]">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold text-[#606C38] mb-6 italic">Notre Expertise en Chiffres</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">Nous accompagnons tous types de projets. Que ce soit pour un mariage intime ou un séminaire d'entreprise d'envergure, nous adaptons notre logistique et notre brigade pour une perfection sans faille.</p>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-orange-50">
+                        <h4 class="font-bold text-[#D27D56] mb-2 uppercase text-xs tracking-widest">Aujourd'hui chez La Maisonnette</h4>
+                        <p class="text-sm text-gray-500 italic">"Plus de 150 événements réussis cette année avec une satisfaction client de 4.9/5."</p>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex flex-col items-center">
+                    <div class="chart-container">
+                        <canvas id="eventChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-xs text-gray-400 font-medium uppercase tracking-tighter">Répartition de nos services 2023-2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galerie" class="py-24 bg-[#F9F6F1]">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center text-[#606C38] mb-16">Galerie Inspirations</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=500&q=80" alt="Plat 1" class="rounded-lg h-60 w-full object-cover hover:opacity-90 cursor-pointer transition">
+                <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=500&q=80" alt="Plat 2" class="rounded-lg h-60 w-full object-cover hover:opacity-90 cursor-pointer transition">
+                <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=500&q=80" alt="Plat 3" class="rounded-lg h-60 w-full object-cover hover:opacity-90 cursor-pointer transition">
+                <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=500&q=80" alt="Boisson" class="rounded-lg h-60 w-full object-cover hover:opacity-90 cursor-pointer transition">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80" alt="Table" class="rounded-lg h-60 w-full object-cover hover:opacity-90 cursor-pointer transition">
+                <img src="https://images.unsplash.com/photo-1529940340007-8ef64abc6d87?auto=format&fit=crop&w=500&q=80" alt="Fete" class="rounded-lg h-60 w-full object-cover hover:opacity-90 cursor-pointer transition">
+            </div>
+        </div>
+    </section>
+
+    <section id="devis" class="py-24 bg-[#FDFBF7]">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="bg-white rounded-[3rem] shadow-2xl overflow-hidden border border-orange-100">
+                <div class="bg-[#D27D56] py-10 text-center text-white">
+                    <h2 class="text-3xl font-bold mb-2">Votre Devis Sur-Mesure</h2>
+                    <p class="opacity-80">Racontez-nous votre projet, nous lui donnons vie.</p>
+                </div>
+                <form id="quoteForm" class="p-12 grid md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-[#606C38]">Nom complet</label>
+                        <input type="text" required class="w-full p-4 bg-[#FDFBF7] border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D27D56] transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-[#606C38]">Email</label>
+                        <input type="email" required class="w-full p-4 bg-[#FDFBF7] border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D27D56] transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-[#606C38]">Téléphone</label>
+                        <input type="tel" class="w-full p-4 bg-[#FDFBF7] border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D27D56] transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-[#606C38]">Type d'événement</label>
+                        <select class="w-full p-4 bg-[#FDFBF7] border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D27D56] transition">
+                            <option>Mariage / Baptême</option>
+                            <option>Anniversaire / Privé</option>
+                            <option>Événement Entreprise</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-[#606C38]">Date prévue</label>
+                        <input type="date" class="w-full p-4 bg-[#FDFBF7] border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D27D56] transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-[#606C38]">Nombre de convives</label>
+                        <input type="number" min="10" placeholder="Min. 10" class="w-full p-4 bg-[#FDFBF7] border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D27D56] transition">
+                    </div>
+                    <div class="md:col-span-2 space-y-2">
+                        <label class="text-sm font-semibold text-[#606C38]">Vos envies culinaires</label>
+                        <textarea rows="4" placeholder="Décrivez votre projet..." class="w-full p-4 bg-[#FDFBF7] border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D27D56] transition"></textarea>
+                    </div>
+                    <div class="md:col-span-2 text-center pt-4">
+                        <button type="submit" class="bg-[#606C38] text-white px-12 py-4 rounded-full font-bold hover:bg-[#2D3A1F] transition-all transform hover:scale-105">
+                            Envoyer ma demande
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-[#2D2D2D] text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 text-center md:text-left border-b border-gray-700 pb-12 mb-12">
+                <div class="space-y-4">
+                    <h3 class="text-3xl serif italic text-[#E9C46A]">La Maisonnette</h3>
+                    <p class="text-gray-400 text-sm">Traiteur d'émotions à Nantes.</p>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-[#D27D56] mb-4">Nous Contacter</h4>
+                    <p class="flex items-center justify-center md:justify-start gap-2 text-gray-400">
+                        <span>&#128222;</span> 07 85 68 87 01
+                    </p>
+                    <p class="flex items-center justify-center md:justify-start gap-2 text-gray-400">
+                        <span>&#9993;</span> soly-seule@hotmail.fr
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-bold text-[#D27D56] mb-4">Secteur</h4>
+                    <p class="text-gray-400">Nantes, Bouguenais et alentours (Loire-Atlantique 44)</p>
+                    <div class="flex justify-center md:justify-start gap-4 pt-4">
+                        <span class="w-8 h-8 rounded-full border border-gray-600 flex items-center justify-center text-xs cursor-pointer hover:bg-white hover:text-black transition">FB</span>
+                        <span class="w-8 h-8 rounded-full border border-gray-600 flex items-center justify-center text-xs cursor-pointer hover:bg-white hover:text-black transition">IG</span>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-xs text-gray-500 space-y-2">
+                <p>&copy; 2024 La Maisonnette Traiteur. Tous droits réservés.</p>
+                <p class="italic">Maquette réalisée par imskhdev - Projet à titre de démonstration</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Chart initialization
+            const ctx = document.getElementById('eventChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Mariages', 'Entreprises', 'Privé / Anniv.', 'Cocktails Pro'],
+                    datasets: [{
+                        data: [45, 30, 15, 10],
+                        backgroundColor: ['#D27D56', '#606C38', '#E9C46A', '#2D2D2D'],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 10, family: 'Montserrat' },
+                                padding: 20,
+                                boxWidth: 12
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => ` ${context.label}: ${context.parsed}%`
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Form interaction
+            document.getElementById('quoteForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Merci ! Votre demande a été envoyée. Nous vous recontacterons sous 24h.');
+                e.target.reset();
+            });
+
+            // Header interaction on scroll
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 50) {
+                    header.classList.add('shadow-lg');
+                    header.classList.remove('bg-[#FDFBF7]/90');
+                    header.classList.add('bg-white');
+                } else {
+                    header.classList.remove('shadow-lg');
+                    header.classList.add('bg-[#FDFBF7]/90');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
